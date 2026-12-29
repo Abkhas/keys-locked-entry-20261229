@@ -132,6 +132,14 @@ def validate_keys_excuse(excuse: str) -> str:
     assert excuse.count("has a spare") == 3, (
         "the three spares must each appear exactly once"
     )
+    # Each holder is named once, in escalating order: the
+    # landlord is sensible, the mum is sweet, the ex is the
+    # cut. A second mention of any holder would flatten the
+    # list the keys are protesting about.
+    for holder in ("landlord", "mum", "ex still"):
+        assert excuse.count(holder) == 1, (
+            f"spare-holder {holder!r} must appear exactly once"
+        )
     assert excuse.count("forgive us") == 1, (
         "the guilty turn 'forgive us' must appear once"
     )
