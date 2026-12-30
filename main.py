@@ -11,60 +11,61 @@ sentence. Length for its own sake does not count either.
 
 Revision notes, honestly: the obvious angles were all stock --
 the cat asleep on the keys, needing a day off, hiding from the
-rain -- and the brief ranks exactly those last. The line found
-its shape when the grievance became specific and domestic: the
-owner does not rely on these keys, he has handed copies to half
-the street. A landlord's spare is sensible, a mum's spare is
-sweet, but an ex still holding a spare is a small humiliation
-everyone recognises. Three spares in, the keys are not a way
-into the home any more, they are one option among four, and the
-only dignified protest left is to lock the door and be, for one
-night, the only way in. "Forgive us" keeps the voice guilty on
-the surface and pleased underneath, which is how the keys
-actually sound.
+rain -- and the brief ranks exactly those last. The earlier
+draft counted the owner's spares (landlord, mum, ex) and asked
+for one night as the only way in; it was polite where the keys
+should be petty. The sharper grievance is overheard, not
+counted: the owner called this set "the spare set" to the
+landlord, out loud, as if they were not hanging right there.
+So the keys stop auditioning to be the real set and simply
+take the flat. They moved in, they bolted the door from the
+inside, and the rent went up by exactly one locksmith -- the
+one bill the owner cannot dodge, priced in the only currency
+a locked door accepts. "Fine" opens with the confession the
+brief wants, guilty and pleased at once, and every clause
+after it is retaliation with paperwork.
 
 Why it fits the brief, criterion by criterion:
 
 1. One sentence of excuse from the keys themselves: first
-   person plural, one full stop, the lock-in confessed as a
-   choice -- "wanting one night where we were the only way in"
-   is the offence and the motive in the same clause.
-2. Comic voice: the keys are a character with a grievance and
-   manners. They do not malfunction; they resign, politely,
-   with "forgive us".
-3. Concrete everyday detail: a landlord's spare, a mum's spare,
-   and an ex's spare, escalating in that order. Anyone who has
-   handed out copies recognises the list and the last name on
-   it.
-4. Lands inside the line: the last words are "the only way
-   in", and they turn the whole list of spares into the reason
-   for the lock-in in the same breath. No second sentence is
-   needed or wanted.
+   person plural, one full stop, the lock-in confessed up
+   front -- "Fine, we heard you" admits they chose this and
+   names why in the same breath.
+2. Comic voice: the keys are tenants with a grudge and a
+   lease they wrote themselves. They do not malfunction;
+   they move in, bolt the door, and raise the rent.
+3. Concrete everyday detail: being called "the spare set"
+   to the landlord, the bolted door, and a rent rise of one
+   locksmith. Anyone who has paid a locksmith at midnight
+   knows that unit of money.
+4. Lands inside the line: the last words are "one
+   locksmith", and they price the whole insult -- the owner
+   is not just locked out, he is invoiced by his own keys.
+   No second sentence is needed or wanted.
 5. Fresh angle: not the cat, not a day off, not oversleeping.
-   The keys stayed awake, counted their replacements, and
-   chose exclusivity as revenge.
+   The keys heard themselves demoted, promoted themselves
+   to occupants, and sent the bill.
 
-146 characters, inside the 1-to-200 gate, on one line.
+131 characters, inside the 1-to-200 gate, on one line.
 
-Gate-0 revision, after running the entry and re-reading the
-check: the wording stays untouched, because every beat earns
-its place, but the validator now also guards the three spares
-as an escalating set. Each spare-holder must appear exactly
-once, in landlord, mum, ex order; if a future edit drops the
-ex or reorders the list, the joke's mechanism is gone and the
-build should say so.
+Late revision: the validator now guards the new beats as an
+escalating set -- the overheard insult, the move-in, the
+bolted door, the rent rise -- each exactly once and in that
+order. If a future edit drops the landlord or softens the
+locksmith, the joke's mechanism is gone and the build should
+say so before the gate does.
 """
 
 import os
 
-# The excuse itself, byte-exact. The three spares are the
-# evidence, "forgive us" is the guilty voice, and the closing
-# claim is the verdict: for one night, the keys were the only
-# way in, and they meant it.
+# The excuse itself, byte-exact. "Fine" is the guilty
+# confession, the overheard "spare set" is the evidence, and
+# the closing rent rise is the verdict: the keys live here
+# now, and getting back in costs one locksmith.
 KEYS_EXCUSE = (
-    "Your landlord has a spare, your mum has a spare, and "
-    "your ex still has a spare, so forgive us for wanting "
-    "one night where we were the only way in."
+    "Fine, we heard you call us 'the spare set' to the "
+    "landlord, so we moved in, bolted the door, and raised "
+    "your rent by one locksmith."
 )
 
 # The sealed gate: UTF-8 text of 1 to 200 characters, not only
@@ -73,7 +74,7 @@ KEYS_EXCUSE = (
 # is written -- a careless future edit fails loudly here
 # instead of failing the gate silently after submission.
 MAX_EXCUSE_CHARACTERS = 200
-EXPECTED_EXCUSE_CHARACTERS = 146
+EXPECTED_EXCUSE_CHARACTERS = 131
 
 
 def validate_keys_excuse(excuse: str) -> str:
@@ -107,17 +108,19 @@ def validate_keys_excuse(excuse: str) -> str:
         "excuse must be exactly one sentence ending in a stop"
     )
     # Validate by name: the beats that carry the joke must all
-    # be present, in story order -- the landlord's spare, the
-    # mum's spare, the ex's spare, the guilty turn, and the
-    # closing claim. If a later edit drops or reorders one,
-    # this fails by name rather than shipping a flatter line
-    # that still passes the character gate.
+    # be present, in story order -- the guilty confession, the
+    # overheard insult, the landlord it was said to, the
+    # move-in, the bolted door, and the rent rise priced in
+    # locksmiths. If a later edit drops or reorders one, this
+    # fails by name rather than shipping a flatter line that
+    # still passes the character gate.
     beats_in_order = (
-        "Your landlord has a spare",
-        "your mum has a spare",
-        "your ex still has a spare",
-        "so forgive us for wanting",
-        "one night where we were the only way in.",
+        "Fine, we heard you call us",
+        "'the spare set'",
+        "to the landlord",
+        "so we moved in",
+        "bolted the door",
+        "raised your rent by one locksmith.",
     )
     position = -1
     for beat in beats_in_order:
@@ -126,26 +129,26 @@ def validate_keys_excuse(excuse: str) -> str:
             f"excuse lost or reordered the beat: {beat!r}"
         )
         position = found_at
-    # The spares are an escalating set: sensible, sweet, then
-    # the ex. "Spare" must appear exactly three times, once per
-    # holder, or the keys have nothing to protest about.
-    assert excuse.count("has a spare") == 3, (
-        "the three spares must each appear exactly once"
+    # The insult is quoted once, exactly as overheard. A second
+    # "spare set" would turn a wound into a slogan, and the
+    # keys are retaliating, not branding.
+    assert excuse.count("the spare set") == 1, (
+        "the overheard insult must appear exactly once"
     )
-    # Each holder is named once, in escalating order: the
-    # landlord is sensible, the mum is sweet, the ex is the
-    # cut. A second mention of any holder would flatten the
-    # list the keys are protesting about.
-    for holder in ("landlord", "mum", "ex still"):
-        assert excuse.count(holder) == 1, (
-            f"spare-holder {holder!r} must appear exactly once"
+    # Each party and prop is named once, in escalating order:
+    # the landlord who heard it, the door that got bolted, the
+    # locksmith who is now the rent. A second mention of any
+    # of them would flatten the escalation the joke rides on.
+    for named in ("landlord", "bolted the door", "locksmith"):
+        assert excuse.count(named) == 1, (
+            f"{named!r} must appear exactly once"
         )
-    assert excuse.count("forgive us") == 1, (
-        "the guilty turn 'forgive us' must appear once"
+    assert excuse.count("Fine,") == 1, (
+        "the guilty confession 'Fine,' must appear once"
     )
-    assert excuse.find("forgive us") < excuse.find(
-        "the only way in"
-    ), "guilt must land before the closing claim"
+    assert excuse.find("Fine,") < excuse.find(
+        "one locksmith"
+    ), "confession must land before the closing bill"
     return excuse
 
 
